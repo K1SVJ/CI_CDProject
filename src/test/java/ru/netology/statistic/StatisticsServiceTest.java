@@ -16,4 +16,20 @@ public class StatisticsServiceTest {
 
         Assertions.assertEquals(expected, actual);
     }
+    @Test
+    void findMaxWhenMaxIsNotFirst() {
+        StatisticsService service = new StatisticsService();
+        long[] incomes = {5, 12, 8};
+        long expected = 12;
+        long actual = service.findMax(incomes);
+        Assertions.assertEquals(expected, actual);
+    }
+    @Test
+    void findMaxWithSingleElement() {
+        StatisticsService service = new StatisticsService();
+        long[] incomes = {42};
+        long expected = 42;
+        long actual = service.findMax(incomes);
+        Assertions.assertEquals(expected, actual);
+    }
 }
